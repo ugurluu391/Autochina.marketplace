@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * AutoChina AI — Design System Token-ləri
+ * Bu dəyişənlər preview.html-dəki təsdiqlənmiş dizayndan gəlir.
+ * ⚠️ DƏYİŞMƏYİN — bütün UI buradan idarə olunur.
+ */
+:root {
+  --bg-900: #05060a;
+  --bg-800: #0a0d16;
+  --bg-700: #10131f;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-2: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(56, 189, 248, 0.35);
+  --text: #eef2f8;
+  --text-dim: #9aa6bd;
+  --text-muted: #5d6884;
+  --accent: #22d3ee;
+  --accent-2: #3b82f6;
+  --accent-3: #a855f7;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow-glow: 0 0 0 1px rgba(56, 189, 248, 0.15),
+    0 12px 40px -8px rgba(34, 211, 238, 0.25);
+  --grad-hero: radial-gradient(
+      1200px 600px at 70% -10%,
+      rgba(59, 130, 246, 0.25),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 500px at 10% 10%,
+      rgba(168, 85, 247, 0.18),
+      transparent 55%
+    );
+  --grad-accent: linear-gradient(135deg, #22d3ee 0%, #3b82f6 55%, #a855f7 110%);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-900);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Atmosfer fon qatları — bütün səhifələrdə */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--grad-hero);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 60% at 50% 0%,
+    #000 40%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 80% 60% at 50% 0%,
+    #000 40%,
+    transparent 100%
+  );
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-2);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-glow);
+}
+
+@layer utilities {
+  .glass {
+    background: var(--surface);
+    backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid var(--border);
+  }
+  .text-gradient {
+    background: var(--grad-accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
